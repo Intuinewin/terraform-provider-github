@@ -130,6 +130,10 @@ func resourceGithubRepositoryEnvironmentDiff(_ context.Context, d *schema.Resour
 	if v, ok := d.GetOk("reviewers"); ok {
 		count := 0
 		o := v.([]any)[0]
+		if o == nil {
+			return nil
+		}
+
 		if t, ok := o.(map[string]any)["teams"]; ok {
 			count += t.(*schema.Set).Len()
 		}
